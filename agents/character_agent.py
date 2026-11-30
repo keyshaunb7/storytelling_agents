@@ -1,2 +1,8 @@
-Class character_agent.py(self):
+class CharacterAgent(self):
+    def propose (self,story_state):
+        pass
+    def evaluate(self,proposal,story_state):
+        pass
+
+
 
