@@ -1,25 +1,17 @@
-import ollama
+from llm import LLMClient
 
 class PlotAgent :
 
     def __init__(self):
-        pass
+       self.proposal_prompt =(
+       "You are a plot development agent"
+       "Propose one event for the story in no more than three sentences"
+       "Do not explain your reasoning")
+       self.llm = LLMClient()
 
     def propose (self, story_state):
-        response = ollama.chat(
-                model = "qwen3:4b",
-                messages =[
-                    {
-                    "role" : "system",
-                    "content" : "You are a plot agent. Generate the next event in the story"},
-                    {
-                        "role" : "user",
-                        "content":str(story_state)                
-                    }
-                ]
-        )
+        return self.llm.generate(self.proposal_prompt, story_state)
 
-        return response.message.content
     def evaluate(self,proposal,story_state):
         pass
 
